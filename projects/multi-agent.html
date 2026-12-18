@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agent Network &amp; Web Development — Linden Ambrose</title>
+  <meta name="description" content="A hierarchical multi-agent network on Claude Code for web development and cloud-based data processing, with a decision model that routes tasks and selects models to balance inference cost and quality.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t}catch(e){}})()</script>
+  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="logo" href="../index.html" aria-label="Linden Ambrose, home">LA</a>
+      <ul class="topnav">
+        <li><a href="../index.html#about"><span class="num">01.</span> About</a></li>
+        <li class="has-menu">
+          <a href="../index.html#experience"><span class="num">02.</span> Experience</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="menu" id="menu-experience">
+            <li><a href="../experience/caveman.html">Caveman Technology</a></li>
+            <li><a href="../experience/cern.html">CERN / ATLAS</a></li>
+            <li><a href="../experience/duke-metamaterials.html">Metamaterials Lab</a></li>
+            <li><a href="../experience/nursing-sim-lab.html">Nursing Sim Lab</a></li>
+            <li><a href="../experience/head-ta.html">Head TA</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <a href="../index.html#projects" aria-current="page"><span class="num">03.</span> Projects</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-projects" aria-label="Projects: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="menu" id="menu-projects">
+            <li><a href="../projects/transformer.html">Stock Prediction with a Custom Tokenizer</a></li>
+            <li><a href="../projects/multi-agent.html">Multi-Agent Network &amp; Web Development</a></li>
+            <li><a href="../projects/robotic-arm.html">3-D Contactless Robotic Arm Control</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contact"><span class="num">04.</span> Contact</a></li>
+      </ul>
+      <a class="btn btn-sm resume-link" href="../assets/resume.pdf">Résumé</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </nav>
+  </header>
+
+  <aside class="rail rail-left" aria-label="Social links">
+    <ul>
+      <li><a href="https://github.com/linden-ambrose" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
+      <li><a href="mailto:linden.ambrose@duke.edu" aria-label="Email"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></li>
+      <li><a href="../assets/resume.pdf" aria-label="Résumé (PDF)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></a></li>
+    </ul>
+  </aside>
+  <aside class="rail rail-right" aria-label="Email">
+    <a href="mailto:linden.ambrose@duke.edu">linden.ambrose@duke.edu</a>
+  </aside>
+
+  <main id="content" class="detail detail-wide">
+    <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+    <article>
+      <header class="detail-head">
+        <p class="overline">Project <span class="eyebrow-date">· Aug 2026 – Present</span></p>
+        <h1 class="page-title">Multi-Agent Network &amp; Web Development</h1>
+        <p class="lead">A hierarchical multi-agent network on Claude Code for web development and cloud-based data processing, with a decision model that routes tasks and selects models to balance inference cost and quality.</p>
+          <p class="project-links"><a href="https://github.com/linden-ambrose/value-scope">Code on GitHub ↗</a></p>
+      </header>
+      <div class="showcase">
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/multiagent/Agent%20Structure.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/multiagent/Agent%20Structure.png" alt="Org chart. I set goals and authorize critical actions. The Overseer orchestrator decomposes work, defines architecture, manages shared contracts and integrates results. A routing layer sends tasks to five specialist developers, each with its own file ownership, and to an independent QA agent whose feedback returns to the Overseer. Deployment, destructive operations and paid services require human authorization." width="1754" height="896" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Agent structure</p>
+            <p>I set the network up like a small engineering team. I give it goals and priorities, and I have to approve anything critical, like deploying, deleting things, or paying for a service. The Overseer, which is my main Claude Code session, breaks those goals into tasks, decides on the architecture, and manages the interfaces that the other agents share.</p><p>The Overseer uses the routing layer to assign tasks to five specialist developers, and each of them owns its own part of the codebase. This means that no two agents are editing the same files, and none of them gets to approve its own work. An independent QA agent checks everything and reports back to the Overseer.</p>
+          </div>
+        </div>
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/multiagent/Routing%20decision.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/multiagent/Routing%20decision.png" alt="Flowchart of the routing layer. The Overseer sends structured task metadata (complexity, scope, risk, dependencies, previous failures) to Fastino GLiDE, backed by a routing cache and a rule-based fallback. The recommendation passes through deterministic policy and safety guards, which take precedence, and then selects the specialist, the Claude model tier and a sequential or parallel execution strategy." width="1670" height="942" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Routing layer</p>
+            <p>The routing layer decides which specialist should take a task, which Claude model should run it, and whether tasks can run in parallel. The Overseer sends the task&#x27;s complexity, scope, risk, dependencies, and any past failures to Fastino&#x27;s GLiDE model, which recommends a route. Previous decisions are cached, and if the model is unavailable, a set of fixed rules takes over.</p><p>The recommendation is only advice, though. A set of deterministic guards sets the minimum model for each risk level and enforces file ownership and dependencies, and those always override GLiDE. Each routing call is around 742 tokens, which comes out to about $0.0001 and 0.7 seconds. I also trimmed what each subagent loads when it starts, which cut the size of its first message by 44% for the frontend agent and 48% for QA.</p>
+          </div>
+        </div>
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/multiagent/Task%20Lifecycle.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/multiagent/Task%20Lifecycle.png" alt="Flowchart of a task. The Overseer scopes the task, freezes contracts and routes it. Developer agents implement, the Overseer integrates, and the QA agent verifies. A pass completes the task. A fail triggers diagnosis and re-routing, up to three cycles, after which the task stops for human intervention. High-risk QA is routed to Claude Opus." width="1672" height="941" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Task lifecycle</p>
+            <p>Every task goes through the same loop. The Overseer scopes it, freezes the shared contracts, and routes it to a developer, and then QA checks the result once it has been integrated. If QA fails it, the Overseer works out what went wrong and sends it back out. After three failed cycles on the same issue, the work stops and comes back to me.</p><p>Risky changes get reviewed by Claude Opus. In one review, Opus found a serious bug that nothing else had caught, which was that an ambiguous pack count was being silently treated as a single item.</p>
+          </div>
+        </div>
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/multiagent/Cloudflare%20Architecture.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/multiagent/Cloudflare%20Architecture.png" alt="Architecture diagram of ValueScope on Cloudflare. A single Worker serves the static single-page app and the API. D1 is the durable source of truth. Search and nutrition queues, scheduled maintenance and dead-letter queues handle asynchronous work. Bright Data, USDA FoodData Central and Open Food Facts are the external data sources, and a quota and budget layer protects the monthly record allowance. The computer vision pipeline imports versioned nutrition data into D1." width="1671" height="941" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Cloudflare deployment</p>
+            <p>The network built ValueScope, a site that ranks Amazon products by nutritional value, like protein per dollar. A single Cloudflare Worker serves both the front end and the API, D1 stores the data, and two queues (each with a dead-letter queue) and scheduled jobs handle the slower background work. Product data comes from Bright Data, and nutrition data comes from the OCR pipeline, with USDA FoodData Central and Open Food Facts as fallbacks when the OCR fails.</p><p>Bright Data only gives a limited number of free records each month, so a budget ledger reserves records before every request and the system checks the cache first. I deployed a staging version on Cloudflare&#x27;s free plan, and I watched a message that kept failing get retried four times before landing in the dead-letter queue exactly once, which is what it was designed to do. Live scraping is switched off for now.</p>
+          </div>
+        </div>
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/multiagent/OCR%20pipeline.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/multiagent/OCR%20pipeline.png" alt="Nine-stage diagram of the Python computer vision runtime: product image acquisition, preprocessing variants, OpenCV panel localization, OCR with PaddleOCR and Tesseract, layout-aware nutrient parsing, cross-read corroboration, validation and abstention, canonical nutrition data, and backend integration." width="1667" height="944" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">OCR pipeline</p>
+            <p>The main source of nutrition data is a Python pipeline that reads the label straight from product images. It finds the nutrition panel with OpenCV, reads it with PaddleOCR and Tesseract, and rebuilds the printed table with each nutrient&#x27;s quantity and unit.</p><p>A value is only trusted if two separate reads agree. When they conflict, like reading 90 mg in one and 900 mg in the other, the pipeline abstains instead of guessing, and the product falls back to the USDA and Open Food Facts databases.</p>
+          </div>
+        </div>
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/multiagent/OCR%20Report.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/multiagent/OCR%20Report.png" alt="Two bar charts of trusted correct rows read from nutrition labels. On the development set of 78 rows: Tesseract only 27, hybrid policy with selective PaddleOCR 33, PaddleOCR on everything 46. On the product set of 85 rows: one PaddleOCR read 50, two cross-checked reads 62, two reads plus a token-splitting fix 66, full PaddleOCR benchmark 68. No wrong trusted values in any run." width="1672" height="941" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">OCR results</p>
+            <p>I measured the pipeline by counting how many nutrient rows it read correctly and trusted, and the one rule I held to was that it could never trust a wrong value. On the product set, cross-checking two reads and fixing how PaddleOCR joins tokens together raised the count from 50 to 66 of 85 rows. Running PaddleOCR on everything reached 68, but it took 7.8 minutes and 3.6 GB of memory, compared to about 4 minutes and 1.4 GB.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 Linden Ambrose</p>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

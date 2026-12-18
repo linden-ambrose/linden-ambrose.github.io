@@ -1,0 +1,403 @@
+{
+  "name": "Linden Ambrose",
+  "description": "Linden Ambrose is an electrical and computer engineering student at Duke University (May 2027) with experience in instrumentation, detector research, robotics and machine learning.",
+  "intro": [
+    "I am an electrical and computer engineering student at Duke, graduating in May 2027. My experience spans power instrumentation, particle-detector research, robotics and machine learning.",
+    "I'm a senior at Duke graduating in May with a degree in Electrical and Computer Engineering and a 4.00 GPA. I've done electrical engineering research at CERN and worked in analog hardware R&D. Through my computer engineering studies, I've developed a real passion for AI, and I've pursued that interest by building custom transformer models, experimenting with different tokenization and output projections, and developing and using multi-agent systems. I also have experience in medicine (I was an EMT for 3 years) and robotics, and I'm minoring in physics, with additional experience in optics, antennas, and high-energy physics. I'm looking for opportunities at AI companies around SF working on difficult, compelling problems where I can contribute something meaningful and continue to grow as an engineer.",
+    "Alongside my research and coursework, I serve as Head Teaching Assistant for Introduction to Electrical Engineering, having led over 20 teaching assistants and developed materials and coursework for more than 400 students, and I work as a simulation lab assistant at the Duke School of Nursing. I also play outside hitter for Duke Club Volleyball."
+  ],
+  "photo": "assets/images/headshot-web.jpg",
+  "links": {
+    "email": "linden.ambrose@duke.edu",
+    "github": "https://github.com/linden-ambrose",
+    "resume": "assets/resume.pdf"
+  },
+  "location": "Blacksburg, VA",
+  "projects": [
+    {
+      "slug": "transformer",
+      "title": "Stock Prediction with a Custom Tokenizer",
+      "kind": "ML research, personal project",
+      "dates": "Aug – Nov 2026",
+      "stack": [
+        "PyTorch",
+        "Transformers",
+        "Phi-4"
+      ],
+      "bullets": [
+        "Developed custom transformer layers around a Phi-4 (14B) backbone, including a trainable numerical-input tokenizer and an atypical output projection matrix in PyTorch.",
+        "Optimized local training on a 5070 GPU within a 12 GB VRAM budget using gradient accumulation and multi-query attention, increasing training throughput from 2.6 to 9 tokens/s.",
+        "Experimented with custom attention masks and reversed rotary positional encoding to enable position-invariant bi-directional attention."
+      ],
+      "summary": "Custom transformer layers around a Phi-4 (14B) backbone, trained locally on a 12 GB GPU. Training throughput increased from 2.6 to 9 tokens/s.",
+      "status": "Completed",
+      "images": [],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "href": "https://github.com/linden-ambrose/crypto-predictor"
+        }
+      ],
+      "showcase": [
+        {
+          "type": "image",
+          "label": "Model architecture",
+          "src": "assets/projects/cryptopredictor/modelarchitecture.png",
+          "width": 2172,
+          "height": 724,
+          "alt": "Block diagram. BTC-USD and ETH-USD hourly features in 3, 24 and 168 hour buckets feed a trained numerical-input tokenizer that makes one token per asset. The tokens go into a frozen, NF4-quantized Phi-4 14B backbone, then a trained output head and projection that produce 10th, 50th and 90th percentile forecasts at 3, 24 and 168 hours. A dashed arrow shows gradients flowing through the frozen backbone back to the tokenizer.",
+          "text": "The goal of the project was to forecast Bitcoin and Ethereum returns from hourly Coinbase data. For each asset, the model predicted the 10th, 50th, and 90th percentile of the return at 3, 24, and 168 hours, so that it gave a range instead of a single number.\n\nI built custom layers around Microsoft's Phi-4, a 14B-parameter model. A numerical-input tokenizer turned each asset's features into a token, and an output projection turned the model's output into the forecasts. Phi-4 itself was frozen, so only the tokenizer and the output layers were trained, and the gradients flowed through the frozen model to reach the tokenizer.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "Fitting it locally",
+          "src": "assets/projects/cryptopredictor/optimization.png",
+          "width": 1774,
+          "height": 887,
+          "alt": "Two panels. Training throughput rose from 2.6 to 9 tokens per second using gradient accumulation and multi-query attention. A frozen-backbone probe peaked at 8.37 GiB of VRAM, under a 12 GB limit.",
+          "text": "Phi-4 has 14 billion parameters, which is far too large to fit on my GPU with its 12 GB of VRAM. To solve this, I used a version of the model that was already quantized to 4 bits (NF4), which brought its weights down to about 8 GB. In my frozen-backbone test, a training step peaked at 8.37 GiB, so everything fit under the 12 GB limit.\n\nOnce it fit, the next problem was speed. Training started at 2.6 tokens per second, and using gradient accumulation and multi-query attention raised it to 9.\n\nI also tried making Phi-4 attend in both directions, using custom attention masks and reversed rotary positional encoding. I dropped this quickly because preliminary testing showed it would not work, since Phi-4 was trained with positional attention.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "Evaluation design",
+          "src": "assets/projects/cryptopredictor/eval timeline.png",
+          "width": 2172,
+          "height": 724,
+          "alt": "Timeline from January 2023 to December 2025. Fit covers January 2023 to June 2024, early stopping July to September 2024, calibration October to December 2024, and scoring January to June 2025. July to December 2025 is a final holdout that was never scored. Labels are purged at each boundary.",
+          "text": "Since this was time-series data, I split it chronologically so that the model was never trained on anything from after the period it was tested on. The labels near each boundary were purged so that no training label overlapped the next period. I fit the model on January 2023 through June 2024, used the next three months for early stopping and the three after that for calibrating the intervals, and scored January through June 2025. The last six months of 2025 were held out and never scored.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "Results",
+          "src": "assets/projects/cryptopredictor/Results.png",
+          "width": 1670,
+          "height": 941,
+          "alt": "Dot and interval chart of joint minus independent attention loss. The three seeds, 7, 19 and 31, fall at -0.000394, -0.000412 and -0.000578, all favoring joint attention. The mean is -0.000462 with a 95% paired block interval from -0.001503 to +0.001099, which crosses zero.",
+          "text": "To see whether cross-asset information helped, I compared joint attention, where BTC and ETH could attend to each other, against independent attention in a small version of the model, using three seeds. Joint attention had a lower loss on all three, but the average difference was small enough that the 95% interval crossed zero, so I could not rule out that there was no real difference.\n\nI stopped the project in November. I realized that my ~8 GB model could not possibly outcompete the quant firms, and that not all of the data I needed was in the price data alone. I decided that the premise was unfeasible and focused on other projects.",
+          "zoom": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "slug": "multi-agent",
+      "title": "Multi-Agent Network & Web Development",
+      "kind": "Personal project",
+      "dates": "Aug 2026 – Present",
+      "stack": [
+        "Claude Code",
+        "Cloudflare Workers",
+        "Agents",
+        "Python"
+      ],
+      "bullets": [
+        "Designed and orchestrated a hierarchical multi-agent network with specialized sub-agents on Claude Code for web development and cloud-based data processing.",
+        "Implemented a decision model (Fastino GLiDE) to route tasks to agents and select appropriate models, balancing inference cost with model quality.",
+        "Used the network to create and deploy a website hosted on Cloudflare, using custom scraping tools and Cloudflare Workers for data acquisition, caching, sorting and access."
+      ],
+      "summary": "A hierarchical multi-agent network on Claude Code for web development and cloud-based data processing, with a decision model that routes tasks and selects models to balance inference cost and quality.",
+      "status": "In progress",
+      "images": [],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "href": "https://github.com/linden-ambrose/value-scope"
+        }
+      ],
+      "showcase": [
+        {
+          "type": "image",
+          "label": "Agent structure",
+          "src": "assets/projects/multiagent/Agent Structure.png",
+          "width": 1754,
+          "height": 896,
+          "alt": "Org chart. I set goals and authorize critical actions. The Overseer orchestrator decomposes work, defines architecture, manages shared contracts and integrates results. A routing layer sends tasks to five specialist developers, each with its own file ownership, and to an independent QA agent whose feedback returns to the Overseer. Deployment, destructive operations and paid services require human authorization.",
+          "text": "I set the network up like a small engineering team. I give it goals and priorities, and I have to approve anything critical, like deploying, deleting things, or paying for a service. The Overseer, which is my main Claude Code session, breaks those goals into tasks, decides on the architecture, and manages the interfaces that the other agents share.\n\nThe Overseer uses the routing layer to assign tasks to five specialist developers, and each of them owns its own part of the codebase. This means that no two agents are editing the same files, and none of them gets to approve its own work. An independent QA agent checks everything and reports back to the Overseer.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "Routing layer",
+          "src": "assets/projects/multiagent/Routing decision.png",
+          "width": 1670,
+          "height": 942,
+          "alt": "Flowchart of the routing layer. The Overseer sends structured task metadata (complexity, scope, risk, dependencies, previous failures) to Fastino GLiDE, backed by a routing cache and a rule-based fallback. The recommendation passes through deterministic policy and safety guards, which take precedence, and then selects the specialist, the Claude model tier and a sequential or parallel execution strategy.",
+          "text": "The routing layer decides which specialist should take a task, which Claude model should run it, and whether tasks can run in parallel. The Overseer sends the task's complexity, scope, risk, dependencies, and any past failures to Fastino's GLiDE model, which recommends a route. Previous decisions are cached, and if the model is unavailable, a set of fixed rules takes over.\n\nThe recommendation is only advice, though. A set of deterministic guards sets the minimum model for each risk level and enforces file ownership and dependencies, and those always override GLiDE. Each routing call is around 742 tokens, which comes out to about $0.0001 and 0.7 seconds. I also trimmed what each subagent loads when it starts, which cut the size of its first message by 44% for the frontend agent and 48% for QA.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "Task lifecycle",
+          "src": "assets/projects/multiagent/Task Lifecycle.png",
+          "width": 1672,
+          "height": 941,
+          "alt": "Flowchart of a task. The Overseer scopes the task, freezes contracts and routes it. Developer agents implement, the Overseer integrates, and the QA agent verifies. A pass completes the task. A fail triggers diagnosis and re-routing, up to three cycles, after which the task stops for human intervention. High-risk QA is routed to Claude Opus.",
+          "text": "Every task goes through the same loop. The Overseer scopes it, freezes the shared contracts, and routes it to a developer, and then QA checks the result once it has been integrated. If QA fails it, the Overseer works out what went wrong and sends it back out. After three failed cycles on the same issue, the work stops and comes back to me.\n\nRisky changes get reviewed by Claude Opus. In one review, Opus found a serious bug that nothing else had caught, which was that an ambiguous pack count was being silently treated as a single item.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "Cloudflare deployment",
+          "src": "assets/projects/multiagent/Cloudflare Architecture.png",
+          "width": 1671,
+          "height": 941,
+          "alt": "Architecture diagram of ValueScope on Cloudflare. A single Worker serves the static single-page app and the API. D1 is the durable source of truth. Search and nutrition queues, scheduled maintenance and dead-letter queues handle asynchronous work. Bright Data, USDA FoodData Central and Open Food Facts are the external data sources, and a quota and budget layer protects the monthly record allowance. The computer vision pipeline imports versioned nutrition data into D1.",
+          "text": "The network built ValueScope, a site that ranks Amazon products by nutritional value, like protein per dollar. A single Cloudflare Worker serves both the front end and the API, D1 stores the data, and two queues (each with a dead-letter queue) and scheduled jobs handle the slower background work. Product data comes from Bright Data, and nutrition data comes from the OCR pipeline, with USDA FoodData Central and Open Food Facts as fallbacks when the OCR fails.\n\nBright Data only gives a limited number of free records each month, so a budget ledger reserves records before every request and the system checks the cache first. I deployed a staging version on Cloudflare's free plan, and I watched a message that kept failing get retried four times before landing in the dead-letter queue exactly once, which is what it was designed to do. Live scraping is switched off for now.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "OCR pipeline",
+          "src": "assets/projects/multiagent/OCR pipeline.png",
+          "width": 1667,
+          "height": 944,
+          "alt": "Nine-stage diagram of the Python computer vision runtime: product image acquisition, preprocessing variants, OpenCV panel localization, OCR with PaddleOCR and Tesseract, layout-aware nutrient parsing, cross-read corroboration, validation and abstention, canonical nutrition data, and backend integration.",
+          "text": "The main source of nutrition data is a Python pipeline that reads the label straight from product images. It finds the nutrition panel with OpenCV, reads it with PaddleOCR and Tesseract, and rebuilds the printed table with each nutrient's quantity and unit.\n\nA value is only trusted if two separate reads agree. When they conflict, like reading 90 mg in one and 900 mg in the other, the pipeline abstains instead of guessing, and the product falls back to the USDA and Open Food Facts databases.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "OCR results",
+          "src": "assets/projects/multiagent/OCR Report.png",
+          "width": 1672,
+          "height": 941,
+          "alt": "Two bar charts of trusted correct rows read from nutrition labels. On the development set of 78 rows: Tesseract only 27, hybrid policy with selective PaddleOCR 33, PaddleOCR on everything 46. On the product set of 85 rows: one PaddleOCR read 50, two cross-checked reads 62, two reads plus a token-splitting fix 66, full PaddleOCR benchmark 68. No wrong trusted values in any run.",
+          "text": "I measured the pipeline by counting how many nutrient rows it read correctly and trusted, and the one rule I held to was that it could never trust a wrong value. On the product set, cross-checking two reads and fixing how PaddleOCR joins tokens together raised the count from 50 to 66 of 85 rows. Running PaddleOCR on everything reached 68, but it took 7.8 minutes and 3.6 GB of memory, compared to about 4 minutes and 1.4 GB.",
+          "zoom": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "slug": "robotic-arm",
+      "title": "3-D Contactless Robotic Arm Control",
+      "kind": "Robotic arm control final project",
+      "dates": "Mar – May 2026",
+      "stack": [
+        "Computer vision",
+        "Robotics",
+        "Control"
+      ],
+      "bullets": [
+        "Developed a real-time dual-camera vision system to estimate 3D fingertip coordinates within a calibrated workspace.",
+        "Converted hand position and thumb–forefinger separation into robotic-arm velocity and gripper-control commands, enabling contactless 3D manipulation."
+      ],
+      "summary": "A real-time dual-camera vision system that estimated 3D fingertip coordinates and converted hand position into robotic-arm velocity and gripper commands for contactless control.",
+      "status": "",
+      "images": [],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "href": "https://github.com/pdsilva22/hand-controlled-robot"
+        }
+      ],
+      "showcase": [
+        {
+          "type": "image",
+          "label": "Work area",
+          "src": "assets/projects/robotarm/robotarm box diagram.png",
+          "width": 1536,
+          "height": 1024,
+          "alt": "Isometric diagram of an 11 in by 11 in by 11 in work area. A fingertip is tracked at (−4, 4, −3), shown as a vector from the center with magnitude √41, and a 3 in spherical dead zone sits at the center.",
+          "text": "The goal of the project was to build a kind of 3-D joystick that you operated with your bare hand. The work area was an 11 in cube in front of the cameras with a 3 in spherical dead zone at its center. While your fingertip stayed inside the dead zone, the arm held still. Once it left, the direction from the center to your fingertip set the direction the end-effector moved, and the distance past the dead zone set how fast it moved, up to a speed limit. Since the cube had three axes, this gave control of the arm in all three dimensions. The system also measured the space between your thumb and forefinger and opened and closed the end-effector to match.\n\nMy partner, Palo Silva, and I split the work. I was originally responsible for the computer vision and for extracting hand coordinates, and Palo was responsible for the ROS controls and for building the frame. The virtual containers we were required to use at Duke made the ROS setup take much longer than we expected, so I also built the frame and wrote the code that decomposes the hand data into velocity and end-effector commands."
+        },
+        {
+          "type": "image",
+          "label": "System flow",
+          "src": "assets/projects/robotarm/Robotic arm control flowchart.svg",
+          "width": 960,
+          "height": 540,
+          "crop": true,
+          "alt": "Flowchart. Camera 1 and Camera 2 each feed a computer vision stage. Forefinger and thumb coordinates are converted from 2D to 3D and drive a velocity controller and an end-effector controller, which command a 6 degrees of freedom robotic arm.",
+          "text": "The flowchart follows the data from the cameras to the arm. One camera looked from the side of the work area and the other looked down on it. Each fed its own vision stage. The side camera gave the thumb and forefinger positions in x and y, and the top camera gave them in x and z. Combining the two views gave each fingertip a 3-D coordinate. Those coordinates went to a velocity controller, which used the fingertip position, and an end-effector controller, which used the distance between the fingertips. Both drove the 6-degree-of-freedom arm.\n\nI wrote the vision script for the first stage. Each frame was cropped to a square around the center, converted to grayscale, and thresholded so the hand became a clean silhouette. I then summed the pixel values along every row and column and smoothed the resulting profiles. The two deepest valleys in each profile marked the two fingertips. If no clear fingertip appeared, or one landed too close to the edge of the frame, the script fell back to the center of the view so that a bad frame would not send the arm a sudden command.\n\nThe extraction code then paired the side and top readings into x, y and z for each fingertip and shifted them to be measured from the center of the work area. The midpoint of the two fingertips was the hand position sent to the controller, and the distance between them was the measurement used for the gripper. The code is in the GitHub repository linked at the top of this page."
+        },
+        {
+          "type": "video",
+          "label": "Demo",
+          "src": "assets/projects/robotarm/robotarm_video.mp4",
+          "poster": "assets/projects/robotarm/poster.jpg",
+          "width": 720,
+          "height": 1280,
+          "alt": "Demonstration of contactless robotic arm control (about 1 minute).",
+          "text": "This video shows a demo of the system working, with the arm following my hand during a live feed.\n\nThe stutter of the arm was caused by the computer Duke provided for this project, which was not fast enough to run the vision processing script at the rate the arm needed. As a result, intermediate zero-velocity commands were sent during the live feed.\n\nWe also ran into difficulties with singularities in the arm's workspace. When the joints approached a configuration with a singularity, the movement software stopped the arm from moving, even in cases where our velocity commands would not have been affected by that singularity. We could not change this behavior because of Duke's safety policies and the cost of the arm."
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "slug": "caveman",
+      "title": "Electrical Engineering R&D Intern",
+      "org": "Caveman Technology",
+      "dates": "May – Aug 2026",
+      "location": "Newport, VA",
+      "bullets": [
+        "Designed, programmed and built a remotely controlled AC voltage and current source for generating phantom loads up to 65 kW, using a Python-controlled microcontroller.",
+        "Built a power-meter testing rig incorporating relays, current transformers, a 10-turn current loop and precision instrumentation for evaluating new-generation SATEC meters.",
+        "Studied analog circuit design and software development under a mentor with over 40 years of experience."
+      ],
+      "summary": "Designed a remotely controlled AC voltage and current source for phantom loads up to 65 kW, and built a power-meter test rig for new-generation SATEC meters.",
+      "tab": "Caveman Technology"
+    },
+    {
+      "slug": "cern",
+      "title": "CERN User, Electrical Behavior Research",
+      "org": "ATLAS Collaboration, CERN",
+      "dates": "Jun – Aug 2025",
+      "location": "Geneva, Switzerland",
+      "bullets": [
+        "Constructed and tested a prototype transition radiation tube detector for the ATLAS experiment, characterizing electrical behavior from 1,400 to 1,800 V for various gas mixtures.",
+        "Investigated the effects and application of high voltage on integrated circuits and gas systems, and their interactions with high-energy particles.",
+        "Attended dozens of expert lectures on superconducting RF systems, magnets and other high-energy physics technologies."
+      ],
+      "summary": "Constructed and tested a prototype transition radiation tube detector for the ATLAS experiment, characterizing its electrical behavior from 1,400 to 1,800 V across gas mixtures.",
+      "tab": "CERN / ATLAS",
+      "showcase": [
+        {
+          "type": "image",
+          "label": "Test setup",
+          "src": "assets/experience/CERN/fig-setup.jpg",
+          "width": 1684,
+          "height": 700,
+          "alt": "Two photos of the testing station. The left shows the testing tubes on a rail with an Fe-55 gamma source and an amplifier. The right shows the discriminator and counter modules.",
+          "text": "In the summer of 2025, I worked with the ATLAS collaboration at CERN on the transition radiation tracker (TRT), a detector made of thousands of thin gas-filled straw tubes. My project was to re-verify an earlier study of how the tubes behave in two argon-based gas mixtures, one with no oxygen and one with 3% oxygen, by measuring each mixture's gas gain, breakdown voltage, and safety margin.\n\nI set up the testing station, built the prototype tubes that we used for the bending part of the study, took the measurements, and analyzed the data. My advisor, Dr. Vorobev, who made the original measurements in 2013, checked my work once it was finished.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "Measurement chain",
+          "src": "assets/experience/CERN/fig-scheme.png",
+          "width": 2055,
+          "height": 827,
+          "alt": "Block diagram. An Fe-55 gamma source, a high-voltage power supply and a gas mixture feed a small-scale straw tube. Its signal goes through an amplifier to a linear fan-in fan-out, which feeds an oscilloscope and, through a signal discriminator, a digital counter.",
+          "text": "An Fe-55 gamma source produced signals in a small-scale straw tube that was filled with the gas mixture and powered by a high-voltage supply. The signal went through an amplifier and a fan-out, which split it between an oscilloscope, where I recorded the pulse amplitudes, and a discriminator and counter, which counted the interactions precisely.\n\nTo find the breakdown voltage, I set the power supply's current limit far above the operating current, so that only a discharge could reach it, and then raised the voltage gradually until the supply hit that limit. That voltage was the breakdown voltage, and it had to be measured precisely. That measurement mattered because a discharge blows the fuse for 8 straws at once, and because the TRT is buried under the other ATLAS detectors, fixing them would cost millions, so they are permanently unusable once they have blown.",
+          "zoom": true,
+          "wide": false
+        },
+        {
+          "type": "image",
+          "label": "Pulse shape",
+          "src": "assets/experience/CERN/fig-waveform.png",
+          "width": 1365,
+          "height": 715,
+          "alt": "Plot of average pulse waveforms, amplitude in millivolts against time in nanoseconds. At 1460 V the 0% oxygen pulse reaches about -105 mV and the 3% oxygen pulse about -73 mV. The 0% oxygen pulse at 1425 V, shown as a red dashed line, nearly overlaps the 3% pulse at 1460 V.",
+          "text": "Each pulse had a sharp initial spike, from the electron cascade reaching the central wire, and a long tail, from the heavier positive ions drifting away. Adding oxygen lowered the amplitude, since oxygen is electronegative and captures electrons that would otherwise join the cascade.\n\nAt 1460 V, this made the pulses from the 3% oxygen mixture about 33% smaller. That is equivalent to dropping the voltage on the 0% mixture from 1460 V to 1425 V, and it corresponds to a 29.5% drop in gas gain.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "Results",
+          "src": "assets/experience/CERN/fig-mixture.png",
+          "width": 1970,
+          "height": 990,
+          "alt": "Left: gas gain against voltage for the 0% and 3% oxygen mixtures, both rising exponentially, with the 3% mixture needing a higher voltage. Right: safety margin against oxygen percentage, rising from 339 V to 407 V for straight straws and from 258 V to 276 V for bent straws. Below: voltages for gas gains of 25,000, 50,000 and 100,000.",
+          "text": "My main measurement was gas gain, which is how many electrons a single interaction produces, across the voltage range for both mixtures. It grew exponentially with voltage, and the 3% oxygen mixture needed a higher voltage to reach the same gain. For a gas gain of 100,000, the 0% mixture needed 1567 V and the 3% mixture needed 1615 V. My voltages agreed with the 2013 data to within 0.31%.\n\nThe more important result was the safety margin, which is the gap between the operating voltage and the breakdown voltage. At the gas gains I measured, adding 3% oxygen raised the safety margin by 60 to 70 V in straight straws and by about 15 V in straws I had bent to the maximum deformation the TRT allows, which matched the 2013 findings. My breakdown voltages were 30 to 40 V higher than in 2013, because I used a gamma source instead of the more ionizing alpha source that was used before.",
+          "zoom": true,
+          "wide": true
+        },
+        {
+          "type": "image",
+          "label": "Time at CERN",
+          "src": "assets/experience/CERN/cern-badge-web.jpg",
+          "width": 1800,
+          "height": 1361,
+          "alt": "Linden holding a CERN badge in front of a blue CERN-branded tank. The badge's ID number, barcode and surname are blurred.",
+          "text": "Two problems slowed the measurements. My first voltage measurements on the straight straws were about 30 V too low across the board, and I only found out afterward, when I noticed that the high-voltage supply read 30 V while it was not supplying any voltage. I confirmed that the error was linear and adjusted all of the values. The second mixture also used a lower-intensity gamma source, about ten times weaker, which made the currents at low voltages hard to measure.\n\nOutside the lab, I attended dozens of lectures on superconducting magnets, superconducting RF cavities, DACs and triggers, and other topics, and I met many of the other summer students.",
+          "zoom": true,
+          "wide": true
+        }
+      ]
+    },
+    {
+      "slug": "duke-metamaterials",
+      "title": "Laboratory Researcher",
+      "org": "Duke Center for Metamaterials and Integrated Plasmonics",
+      "dates": "Nov 2024 – May 2025",
+      "location": "Durham, NC",
+      "bullets": [
+        "Analyzed electromagnetic wave polarity and propagation data using antennas, MATLAB and oscilloscope readings to track the direction of ionized air streams guiding lightning bolts.",
+        "Built and calibrated 10+ high-sensitivity log-periodic dipole antennas and evaluated their characteristics for field use."
+      ],
+      "summary": "Analyzed electromagnetic wave propagation data to track ionized air streams guiding lightning bolts, and built and calibrated 10+ log-periodic dipole antennas.",
+      "tab": "Metamaterials Lab"
+    },
+    {
+      "slug": "nursing-sim-lab",
+      "title": "Simulation Lab Assistant",
+      "org": "Duke School of Nursing",
+      "dates": "Aug 2023 – Present",
+      "location": "Durham, NC",
+      "bullets": [
+        "Programmed and operated medical training mannequins for 30+ emergency simulations, including multi-stage automated progressions of vital signs and patient responses.",
+        "Diagnosed and resolved simulation hardware and software issues, including wiring faults, connector failures, driver incompatibilities and device communication problems.",
+        "Assisted in the design and setup of over 50 nursing classrooms."
+      ],
+      "summary": "Programmed and operated medical training mannequins for 30+ emergency simulations, and diagnosed and resolved simulation hardware and software issues.",
+      "tab": "Nursing Sim Lab"
+    },
+    {
+      "slug": "head-ta",
+      "title": "Head Teaching Assistant, Introduction to Electrical Engineering",
+      "org": "Duke University",
+      "dates": "Aug 2025 – Present",
+      "location": "Durham, NC",
+      "bullets": [
+        "Led 20+ teaching assistants and developed laboratory materials supporting introductory electrical engineering instruction for 400+ students.",
+        "Designed a six-week robotics competition teaching C++, sensor integration, Arduino programming and servo-based motion control.",
+        "Organized weekly meetings to keep all teaching assistants current on course materials and guidelines, and to gather feedback that informs my leadership."
+      ],
+      "summary": "Lead 20+ teaching assistants and develop laboratory materials supporting 400+ students, including a six-week robotics competition.",
+      "tab": "Head TA"
+    }
+  ],
+  "education": {
+    "school": "Duke University, Pratt School of Engineering",
+    "degree": "B.S. Electrical and Computer Engineering · Physics minor · GPA 4.00",
+    "dates": "Aug 2023 – May 2027",
+    "location": "Durham, NC",
+    "details": [
+      "Relevant studies: Computer Architecture, Control Systems, Robotics, Machine Learning, Quantum Physics and Computing.",
+      "Honors: Inducted member of Duke Tau Beta Pi and Duke IEEE–Eta Kappa Nu Engineering Honors Societies."
+    ]
+  },
+  "skills": [
+    [
+      "Programming",
+      "Python, PyTorch, C++, C, Java, MATLAB"
+    ],
+    [
+      "AI & development",
+      "Transformer architectures, Multi-agent workflows, Claude Code, Codex, Cloudflare Workers, Git, Ubuntu"
+    ],
+    [
+      "Hardware & engineering",
+      "Circuit design, Microcontrollers, Instrumentation, Soldering, CAD (Fusion, AutoCAD), CST"
+    ],
+    [
+      "Interests",
+      "Duke Club Volleyball (outside hitter), Former EMT, Sigma Chi"
+    ]
+  ],
+  "hero": {
+    "label": "Hi, I'm",
+    "tagline": "I work on hardware and ML.",
+    "cta": "View projects"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "text": "I welcome questions about my work and would be glad to hear about relevant opportunities."
+  }
+}

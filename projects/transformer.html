@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Prediction with a Custom Tokenizer — Linden Ambrose</title>
+  <meta name="description" content="Custom transformer layers around a Phi-4 (14B) backbone, trained locally on a 12 GB GPU. Training throughput increased from 2.6 to 9 tokens/s.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t}catch(e){}})()</script>
+  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="logo" href="../index.html" aria-label="Linden Ambrose, home">LA</a>
+      <ul class="topnav">
+        <li><a href="../index.html#about"><span class="num">01.</span> About</a></li>
+        <li class="has-menu">
+          <a href="../index.html#experience"><span class="num">02.</span> Experience</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="menu" id="menu-experience">
+            <li><a href="../experience/caveman.html">Caveman Technology</a></li>
+            <li><a href="../experience/cern.html">CERN / ATLAS</a></li>
+            <li><a href="../experience/duke-metamaterials.html">Metamaterials Lab</a></li>
+            <li><a href="../experience/nursing-sim-lab.html">Nursing Sim Lab</a></li>
+            <li><a href="../experience/head-ta.html">Head TA</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <a href="../index.html#projects" aria-current="page"><span class="num">03.</span> Projects</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-projects" aria-label="Projects: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="menu" id="menu-projects">
+            <li><a href="../projects/transformer.html">Stock Prediction with a Custom Tokenizer</a></li>
+            <li><a href="../projects/multi-agent.html">Multi-Agent Network &amp; Web Development</a></li>
+            <li><a href="../projects/robotic-arm.html">3-D Contactless Robotic Arm Control</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contact"><span class="num">04.</span> Contact</a></li>
+      </ul>
+      <a class="btn btn-sm resume-link" href="../assets/resume.pdf">Résumé</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </nav>
+  </header>
+
+  <aside class="rail rail-left" aria-label="Social links">
+    <ul>
+      <li><a href="https://github.com/linden-ambrose" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
+      <li><a href="mailto:linden.ambrose@duke.edu" aria-label="Email"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></li>
+      <li><a href="../assets/resume.pdf" aria-label="Résumé (PDF)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></a></li>
+    </ul>
+  </aside>
+  <aside class="rail rail-right" aria-label="Email">
+    <a href="mailto:linden.ambrose@duke.edu">linden.ambrose@duke.edu</a>
+  </aside>
+
+  <main id="content" class="detail detail-wide">
+    <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+    <article>
+      <header class="detail-head">
+        <p class="overline">Project <span class="eyebrow-date">· Aug – Nov 2026</span></p>
+        <h1 class="page-title">Stock Prediction with a Custom Tokenizer</h1>
+        <p class="lead">Custom transformer layers around a Phi-4 (14B) backbone, trained locally on a 12 GB GPU. Training throughput increased from 2.6 to 9 tokens/s.</p>
+          <p class="project-links"><a href="https://github.com/linden-ambrose/crypto-predictor">Code on GitHub ↗</a></p>
+      </header>
+      <div class="showcase">
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/cryptopredictor/modelarchitecture.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/cryptopredictor/modelarchitecture.png" alt="Block diagram. BTC-USD and ETH-USD hourly features in 3, 24 and 168 hour buckets feed a trained numerical-input tokenizer that makes one token per asset. The tokens go into a frozen, NF4-quantized Phi-4 14B backbone, then a trained output head and projection that produce 10th, 50th and 90th percentile forecasts at 3, 24 and 168 hours. A dashed arrow shows gradients flowing through the frozen backbone back to the tokenizer." width="2172" height="724" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Model architecture</p>
+            <p>The goal of the project was to forecast Bitcoin and Ethereum returns from hourly Coinbase data. For each asset, the model predicted the 10th, 50th, and 90th percentile of the return at 3, 24, and 168 hours, so that it gave a range instead of a single number.</p><p>I built custom layers around Microsoft&#x27;s Phi-4, a 14B-parameter model. A numerical-input tokenizer turned each asset&#x27;s features into a token, and an output projection turned the model&#x27;s output into the forecasts. Phi-4 itself was frozen, so only the tokenizer and the output layers were trained, and the gradients flowed through the frozen model to reach the tokenizer.</p>
+          </div>
+        </div>
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/cryptopredictor/optimization.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/cryptopredictor/optimization.png" alt="Two panels. Training throughput rose from 2.6 to 9 tokens per second using gradient accumulation and multi-query attention. A frozen-backbone probe peaked at 8.37 GiB of VRAM, under a 12 GB limit." width="1774" height="887" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Fitting it locally</p>
+            <p>Phi-4 has 14 billion parameters, which is far too large to fit on my GPU with its 12 GB of VRAM. To solve this, I used a version of the model that was already quantized to 4 bits (NF4), which brought its weights down to about 8 GB. In my frozen-backbone test, a training step peaked at 8.37 GiB, so everything fit under the 12 GB limit.</p><p>Once it fit, the next problem was speed. Training started at 2.6 tokens per second, and using gradient accumulation and multi-query attention raised it to 9.</p><p>I also tried making Phi-4 attend in both directions, using custom attention masks and reversed rotary positional encoding. I dropped this quickly because preliminary testing showed it would not work, since Phi-4 was trained with positional attention.</p>
+          </div>
+        </div>
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/cryptopredictor/eval%20timeline.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/cryptopredictor/eval%20timeline.png" alt="Timeline from January 2023 to December 2025. Fit covers January 2023 to June 2024, early stopping July to September 2024, calibration October to December 2024, and scoring January to June 2025. July to December 2025 is a final holdout that was never scored. Labels are purged at each boundary." width="2172" height="724" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Evaluation design</p>
+            <p>Since this was time-series data, I split it chronologically so that the model was never trained on anything from after the period it was tested on. The labels near each boundary were purged so that no training label overlapped the next period. I fit the model on January 2023 through June 2024, used the next three months for early stopping and the three after that for calibrating the intervals, and scored January through June 2025. The last six months of 2025 were held out and never scored.</p>
+          </div>
+        </div>
+        <div class="show-row show-row-wide">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/cryptopredictor/Results.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/cryptopredictor/Results.png" alt="Dot and interval chart of joint minus independent attention loss. The three seeds, 7, 19 and 31, fall at -0.000394, -0.000412 and -0.000578, all favoring joint attention. The mean is -0.000462 with a 95% paired block interval from -0.001503 to +0.001099, which crosses zero." width="1670" height="941" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Results</p>
+            <p>To see whether cross-asset information helped, I compared joint attention, where BTC and ETH could attend to each other, against independent attention in a small version of the model, using three seeds. Joint attention had a lower loss on all three, but the average difference was small enough that the 95% interval crossed zero, so I could not rule out that there was no real difference.</p><p>I stopped the project in November. I realized that my ~8 GB model could not possibly outcompete the quant firms, and that not all of the data I needed was in the price data alone. I decided that the premise was unfeasible and focused on other projects.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 Linden Ambrose</p>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

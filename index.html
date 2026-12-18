@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linden Ambrose</title>
+  <meta name="description" content="Linden Ambrose is an electrical and computer engineering student at Duke University (May 2027) with experience in instrumentation, detector research, robotics and machine learning.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t}catch(e){}})()</script>
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="logo" href="index.html" aria-label="Linden Ambrose, home">LA</a>
+      <ul class="topnav">
+        <li><a href="index.html#about"><span class="num">01.</span> About</a></li>
+        <li class="has-menu">
+          <a href="index.html#experience"><span class="num">02.</span> Experience</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="menu" id="menu-experience">
+            <li><a href="experience/caveman.html">Caveman Technology</a></li>
+            <li><a href="experience/cern.html">CERN / ATLAS</a></li>
+            <li><a href="experience/duke-metamaterials.html">Metamaterials Lab</a></li>
+            <li><a href="experience/nursing-sim-lab.html">Nursing Sim Lab</a></li>
+            <li><a href="experience/head-ta.html">Head TA</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <a href="index.html#projects"><span class="num">03.</span> Projects</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-projects" aria-label="Projects: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="menu" id="menu-projects">
+            <li><a href="projects/transformer.html">Stock Prediction with a Custom Tokenizer</a></li>
+            <li><a href="projects/multi-agent.html">Multi-Agent Network &amp; Web Development</a></li>
+            <li><a href="projects/robotic-arm.html">3-D Contactless Robotic Arm Control</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#contact"><span class="num">04.</span> Contact</a></li>
+      </ul>
+      <a class="btn btn-sm resume-link" href="assets/resume.pdf">Résumé</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme"><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </nav>
+  </header>
+
+  <aside class="rail rail-left" aria-label="Social links">
+    <ul>
+      <li><a href="https://github.com/linden-ambrose" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
+      <li><a href="mailto:linden.ambrose@duke.edu" aria-label="Email"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></a></li>
+      <li><a href="assets/resume.pdf" aria-label="Résumé (PDF)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></a></li>
+    </ul>
+  </aside>
+  <aside class="rail rail-right" aria-label="Email">
+    <a href="mailto:linden.ambrose@duke.edu">linden.ambrose@duke.edu</a>
+  </aside>
+
+  <main id="content">
+    <section class="hero">
+      <p class="overline">Hi, I&#x27;m</p>
+      <h1>Linden Ambrose.</h1>
+      <p class="tagline">I work on hardware and ML.</p>
+      <p class="hero-text">I am an electrical and computer engineering student at Duke, graduating in May 2027. My experience spans power instrumentation, particle-detector research, robotics and machine learning.</p>
+      <a class="btn" href="#projects">View projects</a>
+    </section>
+
+    <section id="about" class="section about">
+      <h2 class="section-title"><span class="num">01.</span> About</h2>
+      <div class="about-grid has-photo">
+        <div class="about-text">
+          <p>I&#x27;m a senior at Duke graduating in May with a degree in Electrical and Computer Engineering and a 4.00 GPA. I&#x27;ve done electrical engineering research at CERN and worked in analog hardware R&amp;D. Through my computer engineering studies, I&#x27;ve developed a real passion for AI, and I&#x27;ve pursued that interest by building custom transformer models, experimenting with different tokenization and output projections, and developing and using multi-agent systems. I also have experience in medicine (I was an EMT for 3 years) and robotics, and I&#x27;m minoring in physics, with additional experience in optics, antennas, and high-energy physics. I&#x27;m looking for opportunities at AI companies around SF working on difficult, compelling problems where I can contribute something meaningful and continue to grow as an engineer.</p><p>Alongside my research and coursework, I serve as Head Teaching Assistant for Introduction to Electrical Engineering, having led over 20 teaching assistants and developed materials and coursework for more than 400 students, and I work as a simulation lab assistant at the Duke School of Nursing. I also play outside hitter for Duke Club Volleyball.</p>
+          <div class="edu">
+            <p class="edu-school">Duke University, Pratt School of Engineering</p>
+            <p class="mono-sm">B.S. Electrical and Computer Engineering · Physics minor · GPA 4.00</p>
+            <p class="mono-sm">Aug 2023 – May 2027 · Durham, NC</p>
+            <ul class="marker-list">
+            <li>Relevant studies: Computer Architecture, Control Systems, Robotics, Machine Learning, Quantum Physics and Computing.</li>
+            <li>Honors: Inducted member of Duke Tau Beta Pi and Duke IEEE–Eta Kappa Nu Engineering Honors Societies.</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="photo"><div class="photo-frame"><img src="assets/images/headshot-web.jpg" alt="Headshot of Linden Ambrose" width="300" height="375"></div></figure>
+      </div>
+      <div class="skills">
+          <div class="skill-group">
+            <h3>Programming</h3>
+            <ul class="marker-list cols">
+              <li>Python</li>
+              <li>PyTorch</li>
+              <li>C++</li>
+              <li>C</li>
+              <li>Java</li>
+              <li>MATLAB</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>AI &amp; development</h3>
+            <ul class="marker-list cols">
+              <li>Transformer architectures</li>
+              <li>Multi-agent workflows</li>
+              <li>Claude Code</li>
+              <li>Codex</li>
+              <li>Cloudflare Workers</li>
+              <li>Git</li>
+              <li>Ubuntu</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Hardware &amp; engineering</h3>
+            <ul class="marker-list cols">
+              <li>Circuit design</li>
+              <li>Microcontrollers</li>
+              <li>Instrumentation</li>
+              <li>Soldering</li>
+              <li>CAD (Fusion, AutoCAD)</li>
+              <li>CST</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Interests</h3>
+            <ul class="marker-list cols">
+              <li>Duke Club Volleyball (outside hitter)</li>
+              <li>Former EMT</li>
+              <li>Sigma Chi</li>
+            </ul>
+          </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section experience">
+      <h2 class="section-title"><span class="num">02.</span> Experience</h2>
+      <div class="tabs">
+        <div class="tab-list" role="tablist" aria-label="Roles">
+          <button role="tab" id="tab-caveman" aria-controls="panel-caveman" aria-selected="true" tabindex="0" type="button">Caveman Technology</button>
+          <button role="tab" id="tab-cern" aria-controls="panel-cern" aria-selected="false" tabindex="-1" type="button">CERN / ATLAS</button>
+          <button role="tab" id="tab-duke-metamaterials" aria-controls="panel-duke-metamaterials" aria-selected="false" tabindex="-1" type="button">Metamaterials Lab</button>
+          <button role="tab" id="tab-nursing-sim-lab" aria-controls="panel-nursing-sim-lab" aria-selected="false" tabindex="-1" type="button">Nursing Sim Lab</button>
+          <button role="tab" id="tab-head-ta" aria-controls="panel-head-ta" aria-selected="false" tabindex="-1" type="button">Head TA</button>
+        </div>
+        <div class="tab-panels">
+        <div role="tabpanel" id="panel-caveman" aria-labelledby="tab-caveman" class="panel">
+          <h3>Electrical Engineering R&amp;D Intern <span class="at">@ Caveman Technology</span></h3>
+          <p class="mono-sm">May – Aug 2026 · Newport, VA</p>
+          <ul class="marker-list">
+              <li>Designed, programmed and built a remotely controlled AC voltage and current source for generating phantom loads up to 65 kW, using a Python-controlled microcontroller.</li>
+              <li>Built a power-meter testing rig incorporating relays, current transformers, a 10-turn current loop and precision instrumentation for evaluating new-generation SATEC meters.</li>
+              <li>Studied analog circuit design and software development under a mentor with over 40 years of experience.</li>
+          </ul>
+          <p class="more"><a href="experience/caveman.html">Details <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div role="tabpanel" id="panel-cern" aria-labelledby="tab-cern" class="panel">
+          <h3>CERN User, Electrical Behavior Research <span class="at">@ ATLAS Collaboration, CERN</span></h3>
+          <p class="mono-sm">Jun – Aug 2025 · Geneva, Switzerland</p>
+          <ul class="marker-list">
+              <li>Constructed and tested a prototype transition radiation tube detector for the ATLAS experiment, characterizing electrical behavior from 1,400 to 1,800 V for various gas mixtures.</li>
+              <li>Investigated the effects and application of high voltage on integrated circuits and gas systems, and their interactions with high-energy particles.</li>
+              <li>Attended dozens of expert lectures on superconducting RF systems, magnets and other high-energy physics technologies.</li>
+          </ul>
+          <p class="more"><a href="experience/cern.html">Details <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div role="tabpanel" id="panel-duke-metamaterials" aria-labelledby="tab-duke-metamaterials" class="panel">
+          <h3>Laboratory Researcher <span class="at">@ Duke Center for Metamaterials and Integrated Plasmonics</span></h3>
+          <p class="mono-sm">Nov 2024 – May 2025 · Durham, NC</p>
+          <ul class="marker-list">
+              <li>Analyzed electromagnetic wave polarity and propagation data using antennas, MATLAB and oscilloscope readings to track the direction of ionized air streams guiding lightning bolts.</li>
+              <li>Built and calibrated 10+ high-sensitivity log-periodic dipole antennas and evaluated their characteristics for field use.</li>
+          </ul>
+          <p class="more"><a href="experience/duke-metamaterials.html">Details <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div role="tabpanel" id="panel-nursing-sim-lab" aria-labelledby="tab-nursing-sim-lab" class="panel">
+          <h3>Simulation Lab Assistant <span class="at">@ Duke School of Nursing</span></h3>
+          <p class="mono-sm">Aug 2023 – Present · Durham, NC</p>
+          <ul class="marker-list">
+              <li>Programmed and operated medical training mannequins for 30+ emergency simulations, including multi-stage automated progressions of vital signs and patient responses.</li>
+              <li>Diagnosed and resolved simulation hardware and software issues, including wiring faults, connector failures, driver incompatibilities and device communication problems.</li>
+              <li>Assisted in the design and setup of over 50 nursing classrooms.</li>
+          </ul>
+          <p class="more"><a href="experience/nursing-sim-lab.html">Details <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div role="tabpanel" id="panel-head-ta" aria-labelledby="tab-head-ta" class="panel">
+          <h3>Head Teaching Assistant, Introduction to Electrical Engineering <span class="at">@ Duke University</span></h3>
+          <p class="mono-sm">Aug 2025 – Present · Durham, NC</p>
+          <ul class="marker-list">
+              <li>Led 20+ teaching assistants and developed laboratory materials supporting introductory electrical engineering instruction for 400+ students.</li>
+              <li>Designed a six-week robotics competition teaching C++, sensor integration, Arduino programming and servo-based motion control.</li>
+              <li>Organized weekly meetings to keep all teaching assistants current on course materials and guidelines, and to gather feedback that informs my leadership.</li>
+          </ul>
+          <p class="more"><a href="experience/head-ta.html">Details <span aria-hidden="true">→</span></a></p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects">
+      <h2 class="section-title"><span class="num">03.</span> Projects</h2>
+      <ol class="project-list">
+      <li class="project">
+        <div class="project-content">
+          <p class="overline">ML research, personal project</p>
+          <h3 class="project-title"><a href="projects/transformer.html">Stock Prediction with a Custom Tokenizer<span class="arrow" aria-hidden="true">→</span></a></h3>
+          <div class="project-card"><p>Custom transformer layers around a Phi-4 (14B) backbone, trained locally on a 12 GB GPU. Training throughput increased from 2.6 to 9 tokens/s.</p></div>
+          <ul class="stack">
+            <li>PyTorch</li>
+            <li>Transformers</li>
+            <li>Phi-4</li>
+          </ul>
+          <p class="mono-sm project-meta">Aug – Nov 2026 · Completed</p>
+          <p class="project-links"><a href="https://github.com/linden-ambrose/crypto-predictor">Code on GitHub ↗</a></p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="project-content">
+          <p class="overline">Personal project</p>
+          <h3 class="project-title"><a href="projects/multi-agent.html">Multi-Agent Network &amp; Web Development<span class="arrow" aria-hidden="true">→</span></a></h3>
+          <div class="project-card"><p>A hierarchical multi-agent network on Claude Code for web development and cloud-based data processing, with a decision model that routes tasks and selects models to balance inference cost and quality.</p></div>
+          <ul class="stack">
+            <li>Claude Code</li>
+            <li>Cloudflare Workers</li>
+            <li>Agents</li>
+            <li>Python</li>
+          </ul>
+          <p class="mono-sm project-meta">Aug 2026 – Present · In progress</p>
+          <p class="project-links"><a href="https://github.com/linden-ambrose/value-scope">Code on GitHub ↗</a></p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="project-content">
+          <p class="overline">Robotic arm control final project</p>
+          <h3 class="project-title"><a href="projects/robotic-arm.html">3-D Contactless Robotic Arm Control<span class="arrow" aria-hidden="true">→</span></a></h3>
+          <div class="project-card"><p>A real-time dual-camera vision system that estimated 3D fingertip coordinates and converted hand position into robotic-arm velocity and gripper commands for contactless control.</p></div>
+          <ul class="stack">
+            <li>Computer vision</li>
+            <li>Robotics</li>
+            <li>Control</li>
+          </ul>
+          <p class="mono-sm project-meta">Mar – May 2026</p>
+          <p class="project-links"><a href="https://github.com/pdsilva22/hand-controlled-robot">Code on GitHub ↗</a></p>
+        </div>
+      </li>
+      </ol>
+    </section>
+
+    <section id="contact" class="section contact">
+      <p class="overline"><span class="num">04.</span> Contact</p>
+      <h2 class="contact-title">Get in touch</h2>
+      <p>I welcome questions about my work and would be glad to hear about relevant opportunities.</p>
+      <p class="contact-actions"><a class="btn btn-lg" href="mailto:linden.ambrose@duke.edu">Email me</a> <a class="btn btn-lg" href="assets/resume.pdf">Résumé (PDF)</a></p>
+      <p class="mono-sm">Blacksburg, VA</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 Linden Ambrose</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
