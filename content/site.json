@@ -2,8 +2,8 @@
   "name": "Linden Ambrose",
   "description": "Linden Ambrose is an electrical and computer engineering student at Duke University (May 2027) with experience in instrumentation, detector research, robotics and machine learning.",
   "intro": [
-    "I am an electrical and computer engineering student at Duke, graduating in May 2027. My experience spans power instrumentation, particle-detector research, robotics and machine learning.",
-    "I'm a senior at Duke graduating in May with a degree in Electrical and Computer Engineering and a 4.00 GPA. I've done electrical engineering research at CERN and worked in analog hardware R&D. Through my computer engineering studies, I've developed a real passion for AI, and I've pursued that interest by building custom transformer models, experimenting with different tokenization and output projections, and developing and using multi-agent systems. I also have experience in medicine (I was an EMT for 3 years) and robotics, and I'm minoring in physics, with additional experience in optics, antennas, and high-energy physics. I'm looking for opportunities at AI companies around SF working on difficult, compelling problems where I can contribute something meaningful and continue to grow as an engineer.",
+    "I am an electrical and computer engineering student at Duke, graduating in May 2027 with a 4.00 GPA. My experience spans power instrumentation, particle-detector research, robotics and machine learning.",
+    "I'm a senior at Duke graduating in May with a degree in Electrical and Computer Engineering and a 4.00 GPA. I've done electrical engineering research at CERN and worked in analog hardware R&D. Through my computer engineering studies, I've developed a real passion for AI, and I've pursued that interest by building custom transformer models, experimenting with different tokenization and output projections, and developing and using multi-agent systems. I also have experience in medicine, having been an EMT for 3 years. My coursework and research through Duke has taught me about robotics, and I'm minoring in physics, with additional experience in optics, antennas, and high-energy physics. I'm looking for opportunities at AI companies around SF working on difficult, compelling problems where I can contribute something meaningful and continue to grow as an engineer.",
     "Alongside my research and coursework, I serve as Head Teaching Assistant for Introduction to Electrical Engineering, having led over 20 teaching assistants and developed materials and coursework for more than 400 students, and I work as a simulation lab assistant at the Duke School of Nursing. I also play outside hitter for Duke Club Volleyball."
   ],
   "photo": "assets/images/headshot-web.jpg",
@@ -16,7 +16,7 @@
   "projects": [
     {
       "slug": "transformer",
-      "title": "Stock Prediction with a Custom Tokenizer",
+      "title": "Crypto Prediction with a Custom Tokenizer",
       "kind": "ML research, personal project",
       "dates": "Aug – Nov 2026",
       "stack": [
@@ -76,8 +76,8 @@
           "type": "image",
           "label": "Results",
           "src": "assets/projects/cryptopredictor/Results.png",
-          "width": 1670,
-          "height": 941,
+          "width": 2880,
+          "height": 1620,
           "alt": "Dot and interval chart of joint minus independent attention loss. The three seeds, 7, 19 and 31, fall at -0.000394, -0.000412 and -0.000578, all favoring joint attention. The mean is -0.000462 with a 95% paired block interval from -0.001503 to +0.001099, which crosses zero.",
           "text": "To see whether cross-asset information helped, I compared joint attention, where BTC and ETH could attend to each other, against independent attention in a small version of the model, using three seeds. Joint attention had a lower loss on all three, but the average difference was small enough that the 95% interval crossed zero, so I could not rule out that there was no real difference.\n\nI stopped the project in November. I realized that my ~8 GB model could not possibly outcompete the quant firms, and that not all of the data I needed was in the price data alone. I decided that the premise was unfeasible and focused on other projects.",
           "zoom": true,
@@ -332,7 +332,49 @@
         "Built and calibrated 10+ high-sensitivity log-periodic dipole antennas and evaluated their characteristics for field use."
       ],
       "summary": "Analyzed electromagnetic wave propagation data to track ionized air streams guiding lightning bolts, and built and calibrated 10+ log-periodic dipole antennas.",
-      "tab": "Metamaterials Lab"
+      "tab": "Antenna Research",
+      "showcase": [
+        {
+          "type": "image",
+          "label": "The antennas",
+          "src": "assets/experience/antenna/fig-lpdas.jpg",
+          "width": 1400,
+          "height": 1340,
+          "zoom": true,
+          "alt": "Four photos of the antennas we tested: an RF Space log-periodic antenna with black printed elements, a white Mophamp MIMO panel antenna with two ports, a white log-periodic antenna, and two off-white Mophamp log-periodic antennas.",
+          "text": "I worked in Dr. Cummer's lab for a few months in the spring of my sophomore year, where we were looking for antennas to use for field readings of lightning bolts. The bulk of my work was calibrating and taking measurements with log-periodic dipole antennas, or LPDAs, to find out which ones would make good candidates.\n\nThe photos show some of the antennas that we tested, though I also built and tested other LPDAs that are not part of the plots here."
+        },
+        {
+          "type": "image",
+          "label": "Bandwidths",
+          "src": "assets/experience/antenna/fig-s11.png",
+          "width": 1800,
+          "height": 1190,
+          "zoom": true,
+          "alt": "Four plots of S11 magnitude in dB against frequency in GHz, one each for the three RF Space antennas, the two ports of the Mophamp MIMO antenna, the white LPDA, and the two off-white LPDAs.",
+          "text": "To find out how each antenna would perform, we tested its bandwidth and its transmission characteristics. We measured the S11 of each one with a portable signal analyzer, which shows how much of the signal reflects back instead of being transmitted, and plotted the results in MATLAB. Comparing the plots let us judge which antennas would be suitable for the readings that we needed."
+        },
+        {
+          "type": "image",
+          "label": "Transmission",
+          "src": "assets/experience/antenna/fig-transmission.png",
+          "width": 2048,
+          "height": 1356,
+          "zoom": true,
+          "alt": "Plot titled Gain in Transmission Between Antennas, gain in dB against frequency in GHz, with one curve for the same polarization and one for antennas polarized 90 degrees apart.",
+          "text": "We also measured the transmission between a pair of the antennas at a distance of 76 cm. To see how much polarization mattered, we repeated the measurement with the antennas polarized 90 degrees apart."
+        },
+        {
+          "type": "image",
+          "label": "Debugging reflections",
+          "src": "assets/experience/antenna/fig-debug.jpg",
+          "width": 1900,
+          "height": 940,
+          "zoom": true,
+          "alt": "Two photos from the lab. Left: an oscilloscope screen showing a sharp pulse followed by ripples from reflections. Right: the test setup, with a small circuit board, a Fluke multimeter and the oscilloscope.",
+          "text": "We were running into signal quality problems with our testing setup, with reflections and noise showing up in the measurements. The photos show some of the pulses that we had to debug, which turned out to come from a poor match between the signal generator, the wire, and the antenna.\n\nWe tracked it down with a multimeter and an oscilloscope, timing the reflections and comparing the delay to the length of the wire. The reflection had to travel down the wire and back, so the delay told us how far along the wire it was coming from."
+        }
+      ]
     },
     {
       "slug": "nursing-sim-lab",
@@ -346,7 +388,29 @@
         "Assisted in the design and setup of over 50 nursing classrooms."
       ],
       "summary": "Programmed and operated medical training mannequins for 30+ emergency simulations, and diagnosed and resolved simulation hardware and software issues.",
-      "tab": "Nursing Sim Lab"
+      "tab": "Nursing Sim Lab",
+      "showcase": [
+        {
+          "type": "text",
+          "label": "Running scenarios",
+          "text": "The heart of my job is helping the team run medical training scenarios for the nursing students on our mannequins. I sit behind a one-way mirror and change the mannequin's vitals to match the care that the students give, so if they give a blood pressure medication, for example, I adjust the blood pressure to match their intervention. Depending on the scenario, I either program the vitals to progress automatically through stages, which is the ideal case, or adjust them manually, and I step in whenever the students go off track. Sometimes I get to voice the mannequin, speaking through a microphone to answer their questions and act as the patient. Over time, I have become familiar with the kind of care that the Duke nursing school teaches, and I have been able to build on what I learned in my three years as an EMT."
+        },
+        {
+          "type": "text",
+          "label": "Classrooms and supplies",
+          "text": "I also work with the instructors on the design, setup, and take down of the nursing classrooms. I keep the department stocked with the things that students use in their lessons, like gloves and thermometer and otoscope covers, so that everything is ready when the students walk in."
+        },
+        {
+          "type": "text",
+          "label": "Troubleshooting",
+          "text": "When something on the equipment goes wrong, I am one of the people who helps to debug it. Once, a mannequin was not responding to our programs even though it was plugged in and had power. I looked at its internal wiring and found that one of the internal connectors had come loose, and putting it back into place fixed the problem."
+        },
+        {
+          "type": "text",
+          "label": "Why I stay",
+          "text": "I have worked here since my first semester of freshman year. I joined because I came into Duke as a biomedical engineering pre-med student and a healthcare setting seemed like a good fit, and although I have since found my passions elsewhere, I have kept the job because of the people. It is a very welcoming community, and I am still interested in healthcare and medical technology, so staying in that space has been rewarding for me."
+        }
+      ]
     },
     {
       "slug": "head-ta",
@@ -360,18 +424,61 @@
         "Organized weekly meetings to keep all teaching assistants current on course materials and guidelines, and to gather feedback that informs my leadership."
       ],
       "summary": "Lead 20+ teaching assistants and develop laboratory materials supporting 400+ students, including a six-week robotics competition.",
-      "tab": "Head TA"
+      "tab": "Head TA",
+      "showcase": [
+        {
+          "type": "image",
+          "label": "My Role",
+          "src": "assets/experience/idc/fig-botbox.jpg",
+          "width": 2000,
+          "height": 1063,
+          "zoom": true,
+          "alt": "Top-down photo of a student robot kit in a clear plastic box with labels on the CX Bot, a two-wheeled robot with a purple control board, the XBee module, the four QTI line sensors, and the LCD. A wall adapter, a cable and a box of jumper wires are also in the box.",
+          "text": "I have been a Head TA for Introduction to Electrical Engineering since August 2025, which meant planning and leading the weekly meetings with all of the TAs and meeting every week with the course's administrative staff. Most of my time, though, went into the integrated design challenge, or IDC, the six-week project that every student does each semester. Each group builds a robot from a kit like the one in the photo, and over those weeks, they keep building on the code they write to make it more capable, until it can follow a game board and detect objects with a sensor.\n\nFor my first two semesters I was one of a few general head TAs, and I took on much of the design of the IDC alongside that. This past fall I became the dedicated IDC Head TA, so designing it and making sure that it ran smoothly became my main responsibility, and the changes below are the biggest ones that I made."
+        },
+        {
+          "type": "image",
+          "label": "The IDC",
+          "src": "assets/experience/idc/fig-objects.jpg",
+          "width": 1325,
+          "height": 1170,
+          "zoom": true,
+          "alt": "Photos of the five objects that robots detected in Pratt Wars, each labeled with its sensor and the Pratt Star characteristic it measured: a jar in a sleeve for the infrared thermometer, heat dissipation; a yellow block for the Hall effect sensor, armor magnetism; a white card for the RFID sensor, RF shielding; a red tile for the color sensor, camouflage; and a grey tower for the ping sensor, armor gap size.",
+          "text": "For the Spring 2026 semester, I came up with the theme of Pratt Wars, a Star Wars parody set during midterms. In the story, students discovered the Administration's secret plans for the Pratt Star, an armored robot student that could ruin the curve for every engineering class. Their bots, which were called Pi Wings, had to work together to measure its weaknesses and strike where it was weakest.\n\nEach lab section was a team of five bots, and each bot had a different sensor that measured one of the Pratt Star's characteristics, such as its magnetism or its heat dissipation. Every bot followed its own path past five marked spots, checking each one for an object, and the number of the spot where it found the object was its measurement of the Pratt Star's weakness. After the fifth spot, the bot sped onto a final stretch and stopped at its assigned spot, and if there was an object there, it sent its measurement to the rest of the team over XBee radios, and otherwise it sent a 0. Every bot then displayed the whole team's numbers on an LCD, and if they added up to 10 or more, the Pratt Star exploded and the bots put on a light show, while if they added up to 9 or less, it survived and the bots played a sad song."
+        },
+        {
+          "type": "image",
+          "label": "A shorter manual",
+          "src": "assets/experience/idc/fig-requirements.png",
+          "width": 1580,
+          "height": 1892,
+          "zoom": true,
+          "alt": "Table from the Fall 2026 IDC manual listing, for each of the six weeks, what the robot should do, the checkpoint a TA verifies, and links to resources.",
+          "text": "One of the main improvements I made to the IDC was cutting the manual from 42 pages to 21. I did this by removing the step-by-step, lab-manual style instructions and replacing them with a table of requirements for each stage, like the one shown here. I had two reasons. The first was that students were not reading the long sections anyway, and by skimming they would miss important information and end up more off track than if we had just given them goals. The second was that the goal of the course is to teach engineering, and step-by-step instructions do not do much for problem solving, so by giving them an endpoint and letting them find their own way to it, we get to see them work and grow as engineers."
+        },
+        {
+          "type": "image",
+          "label": "Oral defense",
+          "src": "assets/experience/idc/fig-questions.png",
+          "width": 2544,
+          "height": 1090,
+          "zoom": true,
+          "alt": "Two question cards. Before, from Spring 2026: how does the QTI sensor function, describing the internal circuit and the rcTime function. After, from Fall 2026: a robot follows a line until the QTI sensors are raised slightly, and the student explains why that affects the readings.",
+          "text": "At the end of the IDC, we tested each student in an oral defense to verify that everyone in a group knew what their group had done and understood it well enough to explain it. In the past, this was a series of individual questions with narrow scoring criteria, and we kept running into two problems. Students would try to answer, but not in the direction that we intended, which wasted time and confused them when we tried to steer them back. The second problem was time. A section could have 14 students and each defense took 7 to 8 minutes, so going through them one at a time took over an hour and a half. The IDC demonstration came first and generally took more than half of the three-hour section, so the defense ran past the end of the section, which was bad for both the students and the TAs.\n\nMy idea was to ask about general understanding instead of specific knowledge, so the questions became engineering scenarios in which something goes wrong and the student explains why and how they would fix it, like the example shown here. This tested their understanding while avoiding the long, off-topic answers. After talking with the rest of the leadership team, we also reduced the number of questions and had the students prepare a short group presentation on the topics that we would ask about, which let us go through several students at once. This went very well when we used it this past fall and was much preferable to the earlier versions."
+        }
+      ]
     }
   ],
   "education": {
     "school": "Duke University, Pratt School of Engineering",
-    "degree": "B.S. Electrical and Computer Engineering · Physics minor · GPA 4.00",
+    "degree": "B.S. Electrical and Computer Engineering · Physics minor",
     "dates": "Aug 2023 – May 2027",
     "location": "Durham, NC",
     "details": [
       "Relevant studies: Computer Architecture, Control Systems, Robotics, Machine Learning, Quantum Physics and Computing.",
       "Honors: Inducted member of Duke Tau Beta Pi and Duke IEEE–Eta Kappa Nu Engineering Honors Societies."
-    ]
+    ],
+    "gpa": "GPA: 4.00"
   },
   "skills": [
     [

@@ -153,7 +153,11 @@ def footer(root):
 def about_block():
     ed = SITE["education"]
     intro = SITE["intro"]
-    recent = "".join(f'<p>{e(t)}</p>' for t in intro[1:])
+    def rich(t):  # "\n" starts a new line and **text** is bold; everything else is escaped as usual
+        parts = e(t).split("**")
+        t = "".join(p if i % 2 == 0 else f"<strong>{p}</strong>" for i, p in enumerate(parts))
+        return t.replace("\n", "<br>")
+    recent = "".join(f'<p>{rich(t)}</p>' for t in intro[1:])
     ed_list = "\n".join(f"            <li>{e(d)}</li>" for d in ed["details"])
     groups = ""
     for label, text in SITE["skills"]:
@@ -178,6 +182,7 @@ def about_block():
           <div class="edu">
             <p class="edu-school">{e(ed['school'])}</p>
             <p class="mono-sm">{e(ed['degree'])}</p>
+            <p class="mono-sm"><strong>{e(ed['gpa'])}</strong></p>
             <p class="mono-sm">{e(ed['dates'])} · {e(ed['location'])}</p>
             <ul class="marker-list">
 {ed_list}
@@ -294,8 +299,20 @@ def figures(items):
 
 def showcase(items, root):
     """Full-width rows that alternate media left/right, each with a text field opposite."""
-    rows = []
+    rows, media_rows = [], 0
     for it in items:
+        if it["type"] == "text":  # full-width text row with no media; does not affect the left/right alternation
+            label = f'<p class="overline">{e(it["label"])}</p>' if it.get("label") else ""
+            body = "".join("<p>" + e(t.strip()) + "</p>" for t in it.get("text", "").split("\n\n") if t.strip())
+            rows.append(f'''        <div class="show-row show-row-text">
+          <div class="show-text">
+            {label}
+            <div class="show-cols">{body}</div>
+          </div>
+        </div>''')
+            continue
+        flip = media_rows % 2 == 1
+        media_rows += 1
         src = root + quote(it["src"])
         w, h = it.get("width"), it.get("height")
         dims = f' width="{w}" height="{h}"' if w and h else ""
@@ -312,7 +329,7 @@ def showcase(items, root):
             media = f'<div class="surface">{im}</div>'
             cls = "media" + (" media-crop" if it.get("crop") else "")
         label = f'<p class="overline">{e(it["label"])}</p>' if it.get("label") else ""
-        rows.append(f"""        <div class="show-row{' show-row-wide' if it.get('wide') else ''}">
+        rows.append(f"""        <div class="show-row{' show-row-wide' if it.get('wide') else ''}{' flip' if flip else ''}">
           <figure class="{cls}">{media}</figure>
           <div class="show-text">
             {label}

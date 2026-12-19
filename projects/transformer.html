@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stock Prediction with a Custom Tokenizer — Linden Ambrose</title>
+  <title>Crypto Prediction with a Custom Tokenizer — Linden Ambrose</title>
   <meta name="description" content="Custom transformer layers around a Phi-4 (14B) backbone, trained locally on a 12 GB GPU. Training throughput increased from 2.6 to 9 tokens/s.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -23,7 +23,7 @@
           <ul class="menu" id="menu-experience">
             <li><a href="../experience/caveman.html">Caveman Technology</a></li>
             <li><a href="../experience/cern.html">CERN / ATLAS</a></li>
-            <li><a href="../experience/duke-metamaterials.html">Metamaterials Lab</a></li>
+            <li><a href="../experience/duke-metamaterials.html">Antenna Research</a></li>
             <li><a href="../experience/nursing-sim-lab.html">Nursing Sim Lab</a></li>
             <li><a href="../experience/head-ta.html">Head TA</a></li>
           </ul>
@@ -31,7 +31,7 @@
         <li class="has-menu">
           <a href="../index.html#projects" aria-current="page"><span class="num">03.</span> Projects</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-projects" aria-label="Projects: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <ul class="menu" id="menu-projects">
-            <li><a href="../projects/transformer.html">Stock Prediction with a Custom Tokenizer</a></li>
+            <li><a href="../projects/transformer.html">Crypto Prediction with a Custom Tokenizer</a></li>
             <li><a href="../projects/multi-agent.html">Multi-Agent Network &amp; Web Development</a></li>
             <li><a href="../projects/robotic-arm.html">3-D Contactless Robotic Arm Control</a></li>
           </ul>
@@ -59,7 +59,7 @@
     <article>
       <header class="detail-head">
         <p class="overline">Project <span class="eyebrow-date">· Aug – Nov 2026</span></p>
-        <h1 class="page-title">Stock Prediction with a Custom Tokenizer</h1>
+        <h1 class="page-title">Crypto Prediction with a Custom Tokenizer</h1>
         <p class="lead">Custom transformer layers around a Phi-4 (14B) backbone, trained locally on a 12 GB GPU. Training throughput increased from 2.6 to 9 tokens/s.</p>
           <p class="project-links"><a href="https://github.com/linden-ambrose/crypto-predictor">Code on GitHub ↗</a></p>
       </header>
@@ -71,7 +71,7 @@
             <p>The goal of the project was to forecast Bitcoin and Ethereum returns from hourly Coinbase data. For each asset, the model predicted the 10th, 50th, and 90th percentile of the return at 3, 24, and 168 hours, so that it gave a range instead of a single number.</p><p>I built custom layers around Microsoft&#x27;s Phi-4, a 14B-parameter model. A numerical-input tokenizer turned each asset&#x27;s features into a token, and an output projection turned the model&#x27;s output into the forecasts. Phi-4 itself was frozen, so only the tokenizer and the output layers were trained, and the gradients flowed through the frozen model to reach the tokenizer.</p>
           </div>
         </div>
-        <div class="show-row show-row-wide">
+        <div class="show-row show-row-wide flip">
           <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/cryptopredictor/optimization.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/cryptopredictor/optimization.png" alt="Two panels. Training throughput rose from 2.6 to 9 tokens per second using gradient accumulation and multi-query attention. A frozen-backbone probe peaked at 8.37 GiB of VRAM, under a 12 GB limit." width="1774" height="887" loading="lazy"></a></div></figure>
           <div class="show-text">
             <p class="overline">Fitting it locally</p>
@@ -85,8 +85,8 @@
             <p>Since this was time-series data, I split it chronologically so that the model was never trained on anything from after the period it was tested on. The labels near each boundary were purged so that no training label overlapped the next period. I fit the model on January 2023 through June 2024, used the next three months for early stopping and the three after that for calibrating the intervals, and scored January through June 2025. The last six months of 2025 were held out and never scored.</p>
           </div>
         </div>
-        <div class="show-row show-row-wide">
-          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/cryptopredictor/Results.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/cryptopredictor/Results.png" alt="Dot and interval chart of joint minus independent attention loss. The three seeds, 7, 19 and 31, fall at -0.000394, -0.000412 and -0.000578, all favoring joint attention. The mean is -0.000462 with a 95% paired block interval from -0.001503 to +0.001099, which crosses zero." width="1670" height="941" loading="lazy"></a></div></figure>
+        <div class="show-row show-row-wide flip">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/cryptopredictor/Results.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/cryptopredictor/Results.png" alt="Dot and interval chart of joint minus independent attention loss. The three seeds, 7, 19 and 31, fall at -0.000394, -0.000412 and -0.000578, all favoring joint attention. The mean is -0.000462 with a 95% paired block interval from -0.001503 to +0.001099, which crosses zero." width="2880" height="1620" loading="lazy"></a></div></figure>
           <div class="show-text">
             <p class="overline">Results</p>
             <p>To see whether cross-asset information helped, I compared joint attention, where BTC and ETH could attend to each other, against independent attention in a small version of the model, using three seeds. Joint attention had a lower loss on all three, but the average difference was small enough that the 95% interval crossed zero, so I could not rule out that there was no real difference.</p><p>I stopped the project in November. I realized that my ~8 GB model could not possibly outcompete the quant firms, and that not all of the data I needed was in the price data alone. I decided that the premise was unfeasible and focused on other projects.</p>

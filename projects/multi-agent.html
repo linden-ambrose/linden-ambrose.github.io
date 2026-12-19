@@ -23,7 +23,7 @@
           <ul class="menu" id="menu-experience">
             <li><a href="../experience/caveman.html">Caveman Technology</a></li>
             <li><a href="../experience/cern.html">CERN / ATLAS</a></li>
-            <li><a href="../experience/duke-metamaterials.html">Metamaterials Lab</a></li>
+            <li><a href="../experience/duke-metamaterials.html">Antenna Research</a></li>
             <li><a href="../experience/nursing-sim-lab.html">Nursing Sim Lab</a></li>
             <li><a href="../experience/head-ta.html">Head TA</a></li>
           </ul>
@@ -31,7 +31,7 @@
         <li class="has-menu">
           <a href="../index.html#projects" aria-current="page"><span class="num">03.</span> Projects</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-projects" aria-label="Projects: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <ul class="menu" id="menu-projects">
-            <li><a href="../projects/transformer.html">Stock Prediction with a Custom Tokenizer</a></li>
+            <li><a href="../projects/transformer.html">Crypto Prediction with a Custom Tokenizer</a></li>
             <li><a href="../projects/multi-agent.html">Multi-Agent Network &amp; Web Development</a></li>
             <li><a href="../projects/robotic-arm.html">3-D Contactless Robotic Arm Control</a></li>
           </ul>
@@ -71,7 +71,7 @@
             <p>I set the network up like a small engineering team. I give it goals and priorities, and I have to approve anything critical, like deploying, deleting things, or paying for a service. The Overseer, which is my main Claude Code session, breaks those goals into tasks, decides on the architecture, and manages the interfaces that the other agents share.</p><p>The Overseer uses the routing layer to assign tasks to five specialist developers, and each of them owns its own part of the codebase. This means that no two agents are editing the same files, and none of them gets to approve its own work. An independent QA agent checks everything and reports back to the Overseer.</p>
           </div>
         </div>
-        <div class="show-row show-row-wide">
+        <div class="show-row show-row-wide flip">
           <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/multiagent/Routing%20decision.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/multiagent/Routing%20decision.png" alt="Flowchart of the routing layer. The Overseer sends structured task metadata (complexity, scope, risk, dependencies, previous failures) to Fastino GLiDE, backed by a routing cache and a rule-based fallback. The recommendation passes through deterministic policy and safety guards, which take precedence, and then selects the specialist, the Claude model tier and a sequential or parallel execution strategy." width="1670" height="942" loading="lazy"></a></div></figure>
           <div class="show-text">
             <p class="overline">Routing layer</p>
@@ -85,7 +85,7 @@
             <p>Every task goes through the same loop. The Overseer scopes it, freezes the shared contracts, and routes it to a developer, and then QA checks the result once it has been integrated. If QA fails it, the Overseer works out what went wrong and sends it back out. After three failed cycles on the same issue, the work stops and comes back to me.</p><p>Risky changes get reviewed by Claude Opus. In one review, Opus found a serious bug that nothing else had caught, which was that an ambiguous pack count was being silently treated as a single item.</p>
           </div>
         </div>
-        <div class="show-row show-row-wide">
+        <div class="show-row show-row-wide flip">
           <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/multiagent/Cloudflare%20Architecture.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/multiagent/Cloudflare%20Architecture.png" alt="Architecture diagram of ValueScope on Cloudflare. A single Worker serves the static single-page app and the API. D1 is the durable source of truth. Search and nutrition queues, scheduled maintenance and dead-letter queues handle asynchronous work. Bright Data, USDA FoodData Central and Open Food Facts are the external data sources, and a quota and budget layer protects the monthly record allowance. The computer vision pipeline imports versioned nutrition data into D1." width="1671" height="941" loading="lazy"></a></div></figure>
           <div class="show-text">
             <p class="overline">Cloudflare deployment</p>
@@ -99,7 +99,7 @@
             <p>The main source of nutrition data is a Python pipeline that reads the label straight from product images. It finds the nutrition panel with OpenCV, reads it with PaddleOCR and Tesseract, and rebuilds the printed table with each nutrient&#x27;s quantity and unit.</p><p>A value is only trusted if two separate reads agree. When they conflict, like reading 90 mg in one and 900 mg in the other, the pipeline abstains instead of guessing, and the product falls back to the USDA and Open Food Facts databases.</p>
           </div>
         </div>
-        <div class="show-row show-row-wide">
+        <div class="show-row show-row-wide flip">
           <figure class="media"><div class="surface"><a class="zoom" href="../assets/projects/multiagent/OCR%20Report.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/projects/multiagent/OCR%20Report.png" alt="Two bar charts of trusted correct rows read from nutrition labels. On the development set of 78 rows: Tesseract only 27, hybrid policy with selective PaddleOCR 33, PaddleOCR on everything 46. On the product set of 85 rows: one PaddleOCR read 50, two cross-checked reads 62, two reads plus a token-splitting fix 66, full PaddleOCR benchmark 68. No wrong trusted values in any run." width="1672" height="941" loading="lazy"></a></div></figure>
           <div class="show-text">
             <p class="overline">OCR results</p>

@@ -23,7 +23,7 @@
           <ul class="menu" id="menu-experience">
             <li><a href="../experience/caveman.html">Caveman Technology</a></li>
             <li><a href="../experience/cern.html">CERN / ATLAS</a></li>
-            <li><a href="../experience/duke-metamaterials.html">Metamaterials Lab</a></li>
+            <li><a href="../experience/duke-metamaterials.html">Antenna Research</a></li>
             <li><a href="../experience/nursing-sim-lab.html">Nursing Sim Lab</a></li>
             <li><a href="../experience/head-ta.html">Head TA</a></li>
           </ul>
@@ -31,7 +31,7 @@
         <li class="has-menu">
           <a href="../index.html#projects" aria-current="page"><span class="num">03.</span> Projects</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-projects" aria-label="Projects: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <ul class="menu" id="menu-projects">
-            <li><a href="../projects/transformer.html">Stock Prediction with a Custom Tokenizer</a></li>
+            <li><a href="../projects/transformer.html">Crypto Prediction with a Custom Tokenizer</a></li>
             <li><a href="../projects/multi-agent.html">Multi-Agent Network &amp; Web Development</a></li>
             <li><a href="../projects/robotic-arm.html">3-D Contactless Robotic Arm Control</a></li>
           </ul>
@@ -71,7 +71,7 @@
             <p>The goal of the project was to build a kind of 3-D joystick that you operated with your bare hand. The work area was an 11 in cube in front of the cameras with a 3 in spherical dead zone at its center. While your fingertip stayed inside the dead zone, the arm held still. Once it left, the direction from the center to your fingertip set the direction the end-effector moved, and the distance past the dead zone set how fast it moved, up to a speed limit. Since the cube had three axes, this gave control of the arm in all three dimensions. The system also measured the space between your thumb and forefinger and opened and closed the end-effector to match.</p><p>My partner, Palo Silva, and I split the work. I was originally responsible for the computer vision and for extracting hand coordinates, and Palo was responsible for the ROS controls and for building the frame. The virtual containers we were required to use at Duke made the ROS setup take much longer than we expected, so I also built the frame and wrote the code that decomposes the hand data into velocity and end-effector commands.</p>
           </div>
         </div>
-        <div class="show-row">
+        <div class="show-row flip">
           <figure class="media media-crop"><div class="surface"><img src="../assets/projects/robotarm/Robotic%20arm%20control%20flowchart.svg" alt="Flowchart. Camera 1 and Camera 2 each feed a computer vision stage. Forefinger and thumb coordinates are converted from 2D to 3D and drive a velocity controller and an end-effector controller, which command a 6 degrees of freedom robotic arm." width="960" height="540" loading="lazy"></div></figure>
           <div class="show-text">
             <p class="overline">System flow</p>

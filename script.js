@@ -51,18 +51,15 @@
   var rails = Array.prototype.slice.call(document.querySelectorAll('.rail'));
   var RAIL_TOP = 124;      // px from the top of the window when the page is at the top
   var about = document.getElementById('about');
-  // The rails finish sliding where the About link scrolls to; pages without that section use the same distance in window heights.
-  function railTravel() {
+  // Only the home page (the one with an About section) slides the rails; every other page keeps them at the bottom.
+  function placeRails() {
+    var p = 1;
     if (about) {
       var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      return Math.max(1, about.getBoundingClientRect().top + window.scrollY - pad);
+      var travel = Math.max(1, about.getBoundingClientRect().top + window.scrollY - pad);
+      var range = Math.min(travel, document.documentElement.scrollHeight - window.innerHeight);
+      p = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 1;
     }
-    return window.innerHeight * 0.8;
-  }
-  function placeRails() {
-    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    var range = Math.min(railTravel(), maxScroll);
-    var p = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 1;
     rails.forEach(function (r) {
       var content = r.firstElementChild.offsetHeight + 20 + 90;
       var end = Math.max(RAIL_TOP, window.innerHeight - content);

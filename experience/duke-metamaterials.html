@@ -23,7 +23,7 @@
           <ul class="menu" id="menu-experience">
             <li><a href="../experience/caveman.html">Caveman Technology</a></li>
             <li><a href="../experience/cern.html">CERN / ATLAS</a></li>
-            <li><a href="../experience/duke-metamaterials.html">Metamaterials Lab</a></li>
+            <li><a href="../experience/duke-metamaterials.html">Antenna Research</a></li>
             <li><a href="../experience/nursing-sim-lab.html">Nursing Sim Lab</a></li>
             <li><a href="../experience/head-ta.html">Head TA</a></li>
           </ul>
@@ -31,7 +31,7 @@
         <li class="has-menu">
           <a href="../index.html#projects"><span class="num">03.</span> Projects</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-projects" aria-label="Projects: show pages"><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <ul class="menu" id="menu-projects">
-            <li><a href="../projects/transformer.html">Stock Prediction with a Custom Tokenizer</a></li>
+            <li><a href="../projects/transformer.html">Crypto Prediction with a Custom Tokenizer</a></li>
             <li><a href="../projects/multi-agent.html">Multi-Agent Network &amp; Web Development</a></li>
             <li><a href="../projects/robotic-arm.html">3-D Contactless Robotic Arm Control</a></li>
           </ul>
@@ -54,25 +54,44 @@
     <a href="mailto:linden.ambrose@duke.edu">linden.ambrose@duke.edu</a>
   </aside>
 
-  <main id="content" class="detail">
+  <main id="content" class="detail detail-wide">
     <a class="back" href="../index.html#experience"><span aria-hidden="true">←</span> Back to experience</a>
     <article>
       <header class="detail-head">
-        <p class="overline">Experience</p>
+        <p class="overline">Experience <span class="eyebrow-date">· Nov 2024 – May 2025</span></p>
         <h1 class="page-title">Laboratory Researcher</h1>
         <p class="lead">Duke Center for Metamaterials and Integrated Plasmonics</p>
       </header>
-      <dl class="facts">
-          <div><dt>Dates</dt><dd>Nov 2024 – May 2025</dd></div>
-          <div><dt>Location</dt><dd>Durham, NC</dd></div>
-      </dl>
-      <section class="detail-block">
-        <h2>Highlights</h2>
-        <ul class="marker-list">
-            <li>Analyzed electromagnetic wave polarity and propagation data using antennas, MATLAB and oscilloscope readings to track the direction of ionized air streams guiding lightning bolts.</li>
-            <li>Built and calibrated 10+ high-sensitivity log-periodic dipole antennas and evaluated their characteristics for field use.</li>
-        </ul>
-      </section>
+      <div class="showcase">
+        <div class="show-row">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/experience/antenna/fig-lpdas.jpg" target="_blank" rel="noopener" title="Open full size"><img src="../assets/experience/antenna/fig-lpdas.jpg" alt="Four photos of the antennas we tested: an RF Space log-periodic antenna with black printed elements, a white Mophamp MIMO panel antenna with two ports, a white log-periodic antenna, and two off-white Mophamp log-periodic antennas." width="1400" height="1340" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">The antennas</p>
+            <p>I worked in Dr. Cummer&#x27;s lab for a few months in the spring of my sophomore year, where we were looking for antennas to use for field readings of lightning bolts. The bulk of my work was calibrating and taking measurements with log-periodic dipole antennas, or LPDAs, to find out which ones would make good candidates.</p><p>The photos show some of the antennas that we tested, though I also built and tested other LPDAs that are not part of the plots here.</p>
+          </div>
+        </div>
+        <div class="show-row flip">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/experience/antenna/fig-s11.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/experience/antenna/fig-s11.png" alt="Four plots of S11 magnitude in dB against frequency in GHz, one each for the three RF Space antennas, the two ports of the Mophamp MIMO antenna, the white LPDA, and the two off-white LPDAs." width="1800" height="1190" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Bandwidths</p>
+            <p>To find out how each antenna would perform, we tested its bandwidth and its transmission characteristics. We measured the S11 of each one with a portable signal analyzer, which shows how much of the signal reflects back instead of being transmitted, and plotted the results in MATLAB. Comparing the plots let us judge which antennas would be suitable for the readings that we needed.</p>
+          </div>
+        </div>
+        <div class="show-row">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/experience/antenna/fig-transmission.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/experience/antenna/fig-transmission.png" alt="Plot titled Gain in Transmission Between Antennas, gain in dB against frequency in GHz, with one curve for the same polarization and one for antennas polarized 90 degrees apart." width="2048" height="1356" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Transmission</p>
+            <p>We also measured the transmission between a pair of the antennas at a distance of 76 cm. To see how much polarization mattered, we repeated the measurement with the antennas polarized 90 degrees apart.</p>
+          </div>
+        </div>
+        <div class="show-row flip">
+          <figure class="media"><div class="surface"><a class="zoom" href="../assets/experience/antenna/fig-debug.jpg" target="_blank" rel="noopener" title="Open full size"><img src="../assets/experience/antenna/fig-debug.jpg" alt="Two photos from the lab. Left: an oscilloscope screen showing a sharp pulse followed by ripples from reflections. Right: the test setup, with a small circuit board, a Fluke multimeter and the oscilloscope." width="1900" height="940" loading="lazy"></a></div></figure>
+          <div class="show-text">
+            <p class="overline">Debugging reflections</p>
+            <p>We were running into signal quality problems with our testing setup, with reflections and noise showing up in the measurements. The photos show some of the pulses that we had to debug, which turned out to come from a poor match between the signal generator, the wire, and the antenna.</p><p>We tracked it down with a multimeter and an oscilloscope, timing the reflections and comparing the delay to the length of the wire. The reflection had to travel down the wire and back, so the delay told us how far along the wire it was coming from.</p>
+          </div>
+        </div>
+      </div>
     </article>
   </main>
   <footer class="site-footer">
